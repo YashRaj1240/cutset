@@ -1,0 +1,21 @@
+{
+  "name": "cutset",
+  "version": "1.0.0",
+  "description": "CutSet — 4D Temporal N+1 Redundancy & Blackout Cut-Set Simulator for Atlassian Forge",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "build:frontend": "npm --prefix static/frontend run build",
+    "build": "npm run typecheck && npm run build:frontend"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

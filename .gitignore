@@ -1,0 +1,8 @@
+node_modules/
+dist-test/
+static/frontend/node_modules/
+static/frontend/build/
+.env
+*.log
+*.mp4
+*.tsbuildinfo

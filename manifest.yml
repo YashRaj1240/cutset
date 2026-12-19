@@ -1,0 +1,176 @@
+app:
+  id: ari:cloud:ecosystem::app/2948d831-a399-49b2-8109-7e1ffeb040d6
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+
+modules:
+  jira:projectPage:
+    - key: cutset-control-room
+      title: CutSet Simulator
+      resource: main-frontend
+      resolver:
+        function: main-resolver
+
+  jira:issuePanel:
+    - key: cutset-issue-panel
+      title: CutSet Redundancy Gate
+      icon: resource:cutset-icons;cutset.svg
+      resource: main-frontend
+      resolver:
+        function: main-resolver
+
+  jira:workflowValidator:
+    - key: cutset-transition-gate
+      name: CutSet N-0 Blackout Gate
+      description: Blocks scheduling a maintenance Change Request if overlapping
+        windows collapse downstream N+1 redundancy to N-0 blackout.
+      function: workflow-validator
+
+  action:
+    - key: analyze-cutset-schedule
+      name: Analyze CutSet Schedule
+      description: Analyze a Jira project maintenance schedule for N+0 degradation and
+        N-0 blackout cut-sets across redundant infrastructure topologies.
+      function: fn-analyze-sched
+      actionVerb: GET
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Jira project key such as OPS or CHG
+
+    - key: simulate-node-outage
+      name: Simulate Node Outage
+      description: Simulate simultaneous maintenance or failure of specific
+        infrastructure node IDs and compute surviving vertex-disjoint paths.
+      function: fn-sim-outage
+      actionVerb: GET
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Jira project key owning the topology
+        nodeIds:
+          title: Node IDs
+          type: string
+          description: Comma-separated infrastructure node IDs to take offline, e.g.
+            ups-a,spine-b
+
+    - key: find-safe-window
+      name: Find Safe Window
+      description: Compute ranked zero-blackout and N+1-preserving maintenance windows
+        for a colliding Jira Change Request.
+      function: fn-find-safe-win
+      actionVerb: GET
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Jira project key
+        jiraKey:
+          title: Jira Issue Key
+          type: string
+          description: Target Change Request key such as CHG-108
+
+    - key: reschedule-change-window
+      name: Reschedule Change Window
+      description: Apply a verified zero-blackout maintenance time window to a Jira
+        Change Request and log an audit trail.
+      function: fn-reschedule-win
+      actionVerb: UPDATE
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Jira project key
+        jiraKey:
+          title: Jira Issue Key
+          type: string
+          description: Target Change Request key such as CHG-108
+        startTimeIso:
+          title: Start Time ISO
+          type: string
+          description: New maintenance start timestamp in ISO-8601 UTC format
+        endTimeIso:
+          title: End Time ISO
+          type: string
+          description: New maintenance end timestamp in ISO-8601 UTC format
+
+  rovo:skill:
+    - key: cutset-scheduler-skill
+      source:
+        dir: skills/cutset-scheduler
+      dependencies:
+        tools:
+          - analyze-cutset-schedule
+          - simulate-node-outage
+          - find-safe-window
+          - reschedule-change-window
+
+  rovo:mcp:
+    - key: cutset-mcp-server
+      name: CutSet Redundancy MCP
+      tools:
+        - analyze-cutset-schedule
+        - simulate-node-outage
+        - find-safe-window
+        - reschedule-change-window
+
+  rovo:agent:
+    - key: cutset-rovo-agent
+      name: CutSet Schedule Assistant
+      description: Helps engineering teams review Jira maintenance schedules, compare redundant paths, and suggest conflict-free windows.
+      prompt: |
+        You are a helpful Jira change-management assistant helping engineering teams review planned maintenance windows.
+        Use your CutSet tools to inspect project maintenance schedules, summarize path redundancy status,
+        identify overlapping change windows, and suggest candidate non-overlapping time slots for human review.
+        Always state exact Jira keys and UTC intervals, and wait for human confirmation before updating a schedule.
+      conversationStarters:
+        - Review this project for overlapping maintenance windows
+        - Check path redundancy if ups-a and spine-b are offline
+        - Suggest safe maintenance windows for CHG-108
+      actions:
+        - analyze-cutset-schedule
+        - simulate-node-outage
+        - find-safe-window
+        - reschedule-change-window
+      skills:
+        - cutset-scheduler-skill
+
+  function:
+    - key: main-resolver
+      handler: index.resolver
+    - key: workflow-validator
+      handler: index.workflowValidator
+    - key: fn-analyze-sched
+      handler: index.analyzeScheduleAction
+    - key: fn-sim-outage
+      handler: index.simulateOutageRovoAction
+    - key: fn-find-safe-win
+      handler: index.findSafeWindowAction
+    - key: fn-reschedule-win
+      handler: index.rescheduleWindowAction
+
+resources:
+  - key: main-frontend
+    path: static/frontend/build
+  - key: cutset-icons
+    path: static/icon
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+    - read:graph:issue:jira
+    - read:graph:project:jira
+    - read:graph:page:confluence
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:pull-request:external
+    - read:graph:repository:external
+    - read:graph:deployment:external
