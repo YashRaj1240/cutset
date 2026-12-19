@@ -4,6 +4,12 @@
 > **Bonus Targets:** Best Agents (Rovo Agent + Skill) · Best Atlassian MCP App (`rovo:mcp`) · Best Teamwork Graph Integration  
 > **Theme:** *Build with context. Ship with confidence.*
 
+## Install Live on Jira & Confluence
+
+1. **[1-Click Install CutSet on Your Jira & Confluence Cloud Site (Atlassian Forge)](https://developer.atlassian.com/console/install/2948d831-a399-49b2-8109-7e1ffeb040d6?signature=AYABeAELkjFB7N7s0nn1pjhUtJAAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBYVa1ryogM6dM2yq8BFnzfwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKh3LHdd%2F02rDfd9vQIBEIA7pP0bw%2BGWk3Ut1yN0hBeBo7iwendyA9HyVovajKd63jT3jwTjRzAas9cVLAU5tpVfMtXyaCvMk%2FyaZBkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG7ztgJHaw1ZCzzLZzE1jT6AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM5S%2FnECwv0Plc8v5LAgEQgDtLR%2Fa5nyFn9AqTgho1PqTcQtHHnpV7c8EaTx5uWpsaKPLZEYKRnZrbtk2r64HE%2BaCdvuOise%2FozQ92LAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZUNZCgb65UuJspc87NEh4EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzsHFeElcMVtthPqv4CARCAO4BSXVR7FWwPul2Z5smwMPBKgRR6cvULTj6Qi51Fkabi%2BrQb3AZYoeu9ydaYK9E864%2BZa32oKAplWv9rAgAAAAAMAAAQAAAAAAAAAAAAAAAAANeIhqsEo46EMhf7yMXsokP%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKSY5FdJ3UelGMaTQ6z0FKYg%2FYJADAIY71gOu6DwFjuU5pnQdr8RGX5%2FPTBotZBxuHjXkq1e5cAz3bcWhw2TpOzkD4%3D&product=confluence&product=jira)**
+2. Open any **Jira project** -> click **CutSet Simulator** in the project tab bar (`More` menu if collapsed).
+3. Click **`⚡ Seed Jira + Confluence`** to create real sample Change Requests + a living Confluence Topology Spec, watch **Play 24h Sweep** reveal the `03:30 UTC` N-0 blackout (`29/100`), click nodes to inject unplanned faults, and click **`⚡ Auto-Resolve Blackout`** (`82/100`) to sync back to Jira.
+
 ---
 
 ## The Untouched Problem: "Individually Safe, Jointly Fatal" Maintenance Windows
